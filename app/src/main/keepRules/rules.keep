@@ -1,0 +1,21 @@
+# Add project specific R8 rules here.
+# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+#
+# For more details, see
+#   https://d.android.com/r/tools/r8/keep-rules
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+# WorkManager (Flash 5) crée sa base Room par réflexion. La règle livrée par
+# room-runtime 2.6.1 garde la classe mais pas son constructeur en mode R8 complet :
+# sans cette ligne, l'appli plante au démarrage (NoSuchMethodException WorkDatabase_Impl).
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+
+# ML Kit (traduction) découvre ses composants par leur nom de classe, déclaré dans
+# le manifeste : ils ne doivent être ni renommés ni privés de constructeur, sinon
+# Translation.getClient() échoue (NullPointerException dans TranslationManager).
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }

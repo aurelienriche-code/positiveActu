@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fond de fenêtre affiché avant le premier rendu Compose (même valeur que le thème). -->
+    <color name="window_background">#FFF8FAFC</color>
+    <!-- Teinte de l'icône des notifications (bleu du logo). -->
+    <color name="notification_accent">#FF0369A1</color>
+</resources>

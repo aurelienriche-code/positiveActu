@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Sauvegarde Android 12+ : seuls les favoris sont sauvegardés et transférés.
+    Exclus : la position (donnée sensible), le cache d'articles (se retélécharge) et le
+    réglage du Flash 5 (la tâche planifiée et la permission ne suivent pas la restauration).
+    À garder cohérent avec backup_rules.xml et la politique de confidentialité.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="positiveactu_favorites.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="positiveactu_favorites.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">PositiveActu</string>
+
+    <!-- Commun -->
+    <string name="action_retry">Réessayer</string>
+    <string name="action_close">Fermer</string>
+    <string name="favorite_add">Ajouter aux favoris</string>
+    <string name="favorite_remove">Retirer des favoris</string>
+
+    <!-- Messages ponctuels (snackbar) -->
+    <string name="refresh_failed_showing_cache">Connexion impossible : affichage du dernier fil enregistré.</string>
+    <string name="flash_enabled_confirmation">C\'est noté : votre Flash 5 arrivera chaque matin vers 8 h.</string>
+    <string name="flash_permission_denied">Sans autorisation, l\'appli ne peut pas vous envoyer le Flash 5.</string>
+    <string name="location_not_found">Position introuvable. Vérifiez que la localisation est activée, ou choisissez une ville.</string>
+    <string name="location_permission_denied">Sans autorisation de localisation, choisissez votre ville dans la liste.</string>
+
+    <!-- Fil : en-tête -->
+    <string name="feed_logo_description">Logo PositiveActu</string>
+    <string name="feed_flash_button">Flash 5 du jour</string>
+    <string name="feed_change_city">Changer de ville</string>
+    <string name="feed_location_icon">Localisation</string>
+    <string name="feed_locating">Localisation…</string>
+
+    <!-- Fil : filtres -->
+    <string name="filter_all">Tout</string>
+    <string name="filter_favorites">Favoris</string>
+    <string name="filter_favorites_count">Favoris (%1$d)</string>
+
+    <!-- Fil : carte d'actualité -->
+    <string name="card_top_story">À LA UNE ⭐</string>
+    <string name="card_translated">Traduit en FR</string>
+    <string name="card_source">Source : %1$s</string>
+    <string name="card_reading_time">%1$d min de lecture</string>
+    <string name="card_refresh_hint">Tirer vers le bas ou toucher pour actualiser</string>
+    <string name="card_read_more">Lire la suite</string>
+    <string name="card_next">Suivante</string>
+    <string name="card_next_description">Actualité suivante</string>
+
+    <!-- Fil : états vides -->
+    <string name="feed_error_title">Impossible de charger les actualités</string>
+    <string name="feed_empty_title">Aucune actualité pour le moment</string>
+    <string name="feed_error_message">Vérifiez votre connexion internet, puis réessayez.</string>
+    <string name="feed_empty_message">Les sources n\'ont renvoyé aucun article. Réessayez dans quelques instants.</string>
+    <string name="favorites_empty_title">Aucun favori pour l\'instant</string>
+    <string name="favorites_empty_message">Touchez le cœur d\'une actualité pour la retrouver ici, même après sa sortie du fil.</string>
+    <string name="filter_empty_title">Aucune actualité pour ce filtre</string>
+    <string name="filter_empty_message">Les dernières actualités ne contiennent rien dans cette rubrique.</string>
+    <string name="filter_show_all">Voir toutes les actualités</string>
+
+    <!-- Fenêtre Flash 5 -->
+    <string name="flash_dialog_title">Flash 5 : Les Nouvelles du Jour</string>
+    <string name="flash_dialog_daily_switch">Recevoir le Flash 5 chaque matin vers 8 h</string>
+    <string name="flash_dialog_intro">Les 5 actualités en tête du fil en ce moment :</string>
+    <string name="flash_item">%1$d. %2$s</string>
+
+    <!-- Détail d'un article -->
+    <string name="detail_back">Retour</string>
+    <string name="detail_share">Partager</string>
+    <string name="detail_share_chooser">Partager l\'actualité</string>
+    <string name="detail_translated_notice">Actualité traduite et adaptée en français depuis %1$s.</string>
+    <string name="detail_show_original">Voir le texte original (anglais)</string>
+    <string name="detail_show_translation">Revenir à la traduction</string>
+    <string name="detail_loading_translating">Chargement et traduction du texte…</string>
+    <string name="detail_loading">Chargement du texte complet…</string>
+    <string name="detail_excerpt_notice">Extrait — la suite de cet article est disponible chez %1$s.</string>
+    <string name="detail_load_error">Impossible de récupérer le texte complet.</string>
+    <string name="detail_original_source">Source d\'origine : %1$s</string>
+    <string name="detail_read_original">Lire l\'article original sur %1$s</string>
+
+    <!-- Choix de la ville -->
+    <string name="city_picker_title">Ma ville</string>
+    <string name="city_picker_subtitle">Les actualités qui citent une ville proche remontent dans le fil.</string>
+    <string name="city_picker_use_my_location">Utiliser ma position</string>
+    <string name="city_picker_current">Actuellement : %1$s</string>
+    <string name="city_picker_approximate">Localisation approximative</string>
+    <string name="city_picker_selected">Sélectionnée</string>
+    <string name="city_picker_search">Rechercher une ville</string>
+    <string name="city_picker_no_match">Aucune ville ne correspond. La liste couvre les principales villes françaises.</string>
+    <string name="location_default_city">Paris (Par défaut)</string>
+    <string name="location_my_position">Ma position</string>
+
+    <!-- Notification Flash 5 -->
+    <string name="flash_notification_title">Flash 5 : vos bonnes nouvelles du jour</string>
+    <string name="flash_channel_name">Flash 5 du matin</string>
+    <string name="flash_channel_description">Les 5 actualités positives du jour, chaque matin.</string>
+</resources>

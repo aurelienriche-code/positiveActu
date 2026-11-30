@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sauvegarde Android 11 et antérieur : mêmes règles que data_extraction_rules.xml. -->
+<full-backup-content>
+    <include domain="sharedpref" path="positiveactu_favorites.xml" />
+</full-backup-content>

@@ -30,7 +30,8 @@ La version release est signée avec une clé locale : copiez `keystore.propertie
 
 ## Confidentialité
 
-La politique de confidentialité est dans [`docs/privacy-policy.html`](docs/privacy-policy.html), identique à l'écran « À propos » de l'application.
+Politique de confidentialité : https://aurelienriche-code.github.io/positiveActu/privacy-policy.html
+(source : [`docs/privacy-policy.html`](docs/privacy-policy.html), identique à l'écran « À propos » de l'application).
 
 ## Contact
 

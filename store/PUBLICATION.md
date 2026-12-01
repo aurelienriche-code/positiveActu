@@ -40,13 +40,14 @@ téléphone que ce dont il a besoin.
 
 ## 3. Politique de confidentialité (URL obligatoire)
 
-Hébergez `docs/privacy-policy.html` sur une URL publique, par exemple :
-- **GitHub Pages** : dépôt public contenant le dossier `docs/`, puis Settings → Pages →
-  branche `main`, dossier `/docs`. URL : `https://<compte>.github.io/<dépôt>/privacy-policy.html`.
-- ou tout hébergement statique gratuit (Netlify, Cloudflare Pages…).
+URL à déclarer dans la Play Console :
+**https://aurelienriche-code.github.io/positiveActu/privacy-policy.html**
+
+Hébergée par GitHub Pages (Settings → Pages → branche `main`, dossier `/docs`) : chaque
+push sur `main` qui modifie `docs/` republie la page automatiquement.
 
 Après toute modification de `app/src/main/res/values/legal.xml` :
-`python tools/generate_privacy_policy.py`, puis republiez le fichier.
+`python tools/generate_privacy_policy.py`, puis commitez et poussez `docs/privacy-policy.html`.
 
 ## 4. Fiche du Play Store
 

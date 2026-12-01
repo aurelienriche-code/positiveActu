@@ -26,7 +26,6 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -44,11 +43,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -84,17 +79,7 @@ fun DetailScreen(
     val maxDisplayChars = ContentPolicy.maxDisplayChars(isPartner)
     val feedText = article.content.ifBlank { article.summary }
 
-    // Article traduit : l'utilisateur peut afficher le texte d'origine en cas de doute.
-    val originalTitle = article.originalTitle.takeIf { article.isTranslated }
-    var showOriginal by rememberSaveable(article.id) { mutableStateOf(false) }
-    val displayOriginal = showOriginal && originalTitle != null
-    val displayedTitle = if (displayOriginal) originalTitle!! else article.title
-
-    val fullText = if (displayOriginal) {
-        article.originalContent?.takeIf { it.isNotBlank() } ?: ""
-    } else {
-        detailState.content?.takeIf { it.isNotBlank() } ?: feedText
-    }
+    val fullText = detailState.content?.takeIf { it.isNotBlank() } ?: feedText
     val bodyText = remember(fullText, maxDisplayChars) { ContentPolicy.limitToExcerpt(fullText, maxDisplayChars) }
     val isExcerpt = fullText.trim().length > maxDisplayChars
 
@@ -200,7 +185,7 @@ fun DetailScreen(
             ) {
                 // Title
                 Text(
-                    text = displayedTitle,
+                    text = article.title,
                     style = MaterialTheme.typography.headlineSmall.copy(
                         fontWeight = FontWeight.Bold,
                         lineHeight = 30.sp
@@ -253,53 +238,6 @@ fun DetailScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Translation Banner if applicable
-                if (article.isTranslated) {
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.tertiaryContainer,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 16.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(12.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Translate,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onTertiaryContainer,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.detail_translated_notice, article.source.name),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onTertiaryContainer,
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                )
-                                if (originalTitle != null) {
-                                    TextButton(
-                                        onClick = { showOriginal = !showOriginal },
-                                        contentPadding = ButtonDefaults.TextButtonContentPadding
-                                    ) {
-                                        Text(
-                                            text = stringResource(
-                                                if (displayOriginal) R.string.detail_show_translation else R.string.detail_show_original
-                                            ),
-                                            color = MaterialTheme.colorScheme.onTertiaryContainer,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
                 // Chargement du corps complet depuis la page source
                 if (detailState.isLoading) {
                     Row(
@@ -315,7 +253,7 @@ fun DetailScreen(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = stringResource(if (article.isTranslated) R.string.detail_loading_translating else R.string.detail_loading),
+                            text = stringResource(R.string.detail_loading),
                             style = MaterialTheme.typography.bodySmall.copy(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

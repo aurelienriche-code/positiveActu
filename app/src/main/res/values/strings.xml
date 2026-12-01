@@ -28,7 +28,6 @@
 
     <!-- Fil : carte d'actualité -->
     <string name="card_top_story">À LA UNE ⭐</string>
-    <string name="card_translated">Traduit en FR</string>
     <string name="card_source">Source : %1$s</string>
     <string name="card_reading_time">%1$d min de lecture</string>
     <string name="card_refresh_hint">Tirer vers le bas ou toucher pour actualiser</string>
@@ -57,10 +56,6 @@
     <string name="detail_back">Retour</string>
     <string name="detail_share">Partager</string>
     <string name="detail_share_chooser">Partager l\'actualité</string>
-    <string name="detail_translated_notice">Actualité traduite et adaptée en français depuis %1$s.</string>
-    <string name="detail_show_original">Voir le texte original (anglais)</string>
-    <string name="detail_show_translation">Revenir à la traduction</string>
-    <string name="detail_loading_translating">Chargement et traduction du texte…</string>
     <string name="detail_loading">Chargement du texte complet…</string>
     <string name="detail_excerpt_notice">Extrait — la suite de cet article est disponible chez %1$s.</string>
     <string name="detail_load_error">Impossible de récupérer le texte complet.</string>

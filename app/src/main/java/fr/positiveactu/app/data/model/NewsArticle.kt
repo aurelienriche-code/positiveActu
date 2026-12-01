@@ -19,10 +19,5 @@ data class NewsArticle(
     val longitude: Double? = null,
     val category: String = "Général",
     /** Temps de lecture estimé, null si le flux ne donne qu'un extrait. */
-    val readingTimeMinutes: Int? = null,
-    val isTranslated: Boolean = false,
-    val originalLanguage: String = "fr",
-    /** Titre et texte avant traduction (null si l'article n'est pas traduit). */
-    val originalTitle: String? = null,
-    val originalContent: String? = null
+    val readingTimeMinutes: Int? = null
 )

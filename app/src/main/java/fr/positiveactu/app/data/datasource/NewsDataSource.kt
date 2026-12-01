@@ -64,20 +64,6 @@ object NewsDataSource {
             contentSelectors = listOf(".entry-content[itemprop=text]", ".entry-content"),
             fallbackCategory = "Innovation",
             fallbackImageUrl = unsplash("1498837167922-ddd27525d352")
-        ),
-        NewsSource(
-            id = "goodnewsnetwork",
-            name = "Good News Network",
-            baseUrl = "https://www.goodnewsnetwork.org",
-            feedUrl = "https://www.goodnewsnetwork.org/feed/",
-            description = "Pionnier mondial de l'actualité positive internationale.",
-            legalCitationNotice = "Traduit et adapté depuis Good News Network (goodnewsnetwork.org).",
-            defaultLanguage = "en",
-            // Le flux contient ~50 articles, tous à traduire : on se limite aux plus récents.
-            maxArticlesPerFetch = 5,
-            contentSelectors = listOf(".td-post-content", "[itemprop=articleBody]"),
-            fallbackCategory = "International",
-            fallbackImageUrl = unsplash("1507525428034-b723cf961d3e")
         )
     )
 

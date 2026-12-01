@@ -75,7 +75,6 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.coil.compose)
     implementation(libs.play.services.location)
-    implementation(libs.mlkit.translate)
     implementation(libs.jsoup)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.okhttp)

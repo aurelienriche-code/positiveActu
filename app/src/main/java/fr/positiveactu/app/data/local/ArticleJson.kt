@@ -26,10 +26,6 @@ internal object ArticleJson {
     private const val KEY_LONGITUDE = "longitude"
     private const val KEY_CATEGORY = "category"
     private const val KEY_READING_TIME = "readingTimeMinutes"
-    private const val KEY_IS_TRANSLATED = "isTranslated"
-    private const val KEY_ORIGINAL_LANGUAGE = "originalLanguage"
-    private const val KEY_ORIGINAL_TITLE = "originalTitle"
-    private const val KEY_ORIGINAL_CONTENT = "originalContent"
 
     fun toJson(article: NewsArticle): JSONObject = JSONObject().apply {
         put(KEY_ID, article.id)
@@ -46,10 +42,6 @@ internal object ArticleJson {
         put(KEY_LONGITUDE, article.longitude ?: JSONObject.NULL)
         put(KEY_CATEGORY, article.category)
         put(KEY_READING_TIME, article.readingTimeMinutes ?: JSONObject.NULL)
-        put(KEY_IS_TRANSLATED, article.isTranslated)
-        put(KEY_ORIGINAL_LANGUAGE, article.originalLanguage)
-        put(KEY_ORIGINAL_TITLE, article.originalTitle ?: JSONObject.NULL)
-        put(KEY_ORIGINAL_CONTENT, storedOriginalContent(article) ?: JSONObject.NULL)
     }
 
     /** Retourne null si la source n'existe plus ou si l'entrée est incomplète. */
@@ -74,11 +66,7 @@ internal object ArticleJson {
             latitude = json.optNullableDouble(KEY_LATITUDE),
             longitude = json.optNullableDouble(KEY_LONGITUDE),
             category = json.optString(KEY_CATEGORY, "Général"),
-            readingTimeMinutes = json.optNullableInt(KEY_READING_TIME),
-            isTranslated = json.optBoolean(KEY_IS_TRANSLATED, false),
-            originalLanguage = json.optString(KEY_ORIGINAL_LANGUAGE, "fr"),
-            originalTitle = json.optNullableString(KEY_ORIGINAL_TITLE),
-            originalContent = json.optNullableString(KEY_ORIGINAL_CONTENT)
+            readingTimeMinutes = json.optNullableInt(KEY_READING_TIME)
         )
     }
 
@@ -87,13 +75,6 @@ internal object ArticleJson {
             article.content
         } else {
             article.content.take(MAX_STORED_CONTENT_CHARS)
-        }
-
-    private fun storedOriginalContent(article: NewsArticle): String? =
-        if (article.source.requiresPartnerAuthorization) {
-            article.originalContent
-        } else {
-            article.originalContent?.take(MAX_STORED_CONTENT_CHARS)
         }
 
     private fun JSONObject.optNullableString(key: String): String? {

@@ -17,8 +17,8 @@ class FeedFiltersTest {
 
     private val positivr = source("positivr")
     private val optimisme = source("loptimisme")
-    private val gnn = source("goodnewsnetwork")
-    private val allSources = listOf(positivr, optimisme, gnn)
+    private val mediaPositif = source("lemediapositif")
+    private val allSources = listOf(positivr, optimisme, mediaPositif)
 
     private fun article(id: String, category: String, src: NewsSource) = NewsArticle(
         id = id,
@@ -38,7 +38,7 @@ class FeedFiltersTest {
         article("c", "Santé", optimisme),
         article("d", "Énergie", positivr)
     )
-    private val favorites = listOf(article("z", "Océans", gnn), article("b", "Écologie", optimisme))
+    private val favorites = listOf(article("z", "Océans", mediaPositif), article("b", "Écologie", optimisme))
 
     @Test
     fun apply_all_returnsFeedUnchanged() {
@@ -62,7 +62,7 @@ class FeedFiltersTest {
         val options = FeedFilters.options(feed, allSources)
         assertEquals("Santé", options.categories.first())
         assertEquals(3, options.categories.size)
-        // GNN n'a aucun article dans le fil : pas de puce pour cette source.
+        // Le Média Positif n'a aucun article dans le fil : pas de puce pour cette source.
         assertEquals(listOf("positivr", "loptimisme"), options.sources.map { it.id })
     }
 
@@ -70,7 +70,7 @@ class FeedFiltersTest {
     fun sanitize_fallsBackToAllWhenFilterNoLongerMatches() {
         val options = FeedFilters.options(feed, allSources)
         assertEquals(FeedFilter.All, FeedFilters.sanitize(FeedFilter.Category("Océans"), options))
-        assertEquals(FeedFilter.All, FeedFilters.sanitize(FeedFilter.Source("goodnewsnetwork"), options))
+        assertEquals(FeedFilter.All, FeedFilters.sanitize(FeedFilter.Source("lemediapositif"), options))
         assertEquals(FeedFilter.Category("Santé"), FeedFilters.sanitize(FeedFilter.Category("Santé"), options))
         assertEquals(FeedFilter.Favorites, FeedFilters.sanitize(FeedFilter.Favorites, options))
     }

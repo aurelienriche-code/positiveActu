@@ -14,8 +14,3 @@
 # room-runtime 2.6.1 garde la classe mais pas son constructeur en mode R8 complet :
 # sans cette ligne, l'appli plante au démarrage (NoSuchMethodException WorkDatabase_Impl).
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
-
-# ML Kit (traduction) découvre ses composants par leur nom de classe, déclaré dans
-# le manifeste : ils ne doivent être ni renommés ni privés de constructeur, sinon
-# Translation.getClient() échoue (NullPointerException dans TranslationManager).
--keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }

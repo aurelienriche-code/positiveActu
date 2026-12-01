@@ -32,8 +32,8 @@ Google conserve la clé de signature finale, votre clé ne sert qu'à l'envoi.
 ```
 
 Fichier produit : `app/build/outputs/bundle/release/app-release.aab`.
-Envoyez l'AAB, pas l'APK : Play ne livre à chaque téléphone que sa propre architecture
-(environ 20 Mo au lieu de 66 Mo, à cause de la bibliothèque de traduction ML Kit).
+Envoyez l'AAB, pas l'APK : c'est le format exigé par Play, qui ne livre à chaque
+téléphone que ce dont il a besoin.
 
 À chaque nouvelle version : incrémentez `versionCode` (et `versionName`) dans
 `app/build.gradle.kts`.
@@ -67,7 +67,6 @@ Après toute modification de `app/src/main/res/values/legal.xml` :
 > ◆ Près de chez vous : choisissez votre ville et les nouvelles qui en parlent remontent en tête.
 > ◆ Flash 5 : les cinq actualités du moment, et si vous le souhaitez une notification chaque matin vers 8 h.
 > ◆ Favoris : gardez les articles qui vous ont plu.
-> ◆ Ouvert sur le monde : les bonnes nouvelles en anglais sont traduites en français directement sur votre téléphone, avec le texte original à portée de main.
 > ◆ Lecture hors connexion des derniers articles chargés.
 >
 > Chaque article cite sa source et renvoie vers le site de l'éditeur pour la lecture complète.
@@ -75,7 +74,7 @@ Après toute modification de `app/src/main/res/values/legal.xml` :
 > Respect de votre vie privée : pas de compte, pas de publicité, pas de mesure d'audience.
 > Vos favoris et réglages restent sur votre téléphone.
 >
-> Sources : POSITIVR, L'Optimisme, Le Média Positif, Actualité Positive, Good News Network.
+> Sources : POSITIVR, L'Optimisme, Le Média Positif, Actualité Positive.
 > PositiveActu est une application indépendante, sans lien avec ces médias.
 >
 > Une question, une suggestion ? positiveactu.contact@proton.me
@@ -86,7 +85,7 @@ Après toute modification de `app/src/main/res/values/legal.xml` :
 **Éléments graphiques** :
 - Icône 512 × 512 : `store/play_store_icon_512.png` (déjà prête).
 - Image de présentation 1024 × 500 : à créer.
-- Captures d'écran téléphone (2 minimum, 8 au plus) : fil, détail d'un article traduit,
+- Captures d'écran téléphone (2 minimum, 8 au plus) : fil, détail d'un article,
   Flash 5, choix de la ville, favoris.
 
 ## 5. Contenu de l'application (questionnaires de la Play Console)
@@ -119,7 +118,6 @@ Types de données :
 | Type | Collectée | Partagée | Détail à déclarer |
 |---|---|---|---|
 | **Position approximative** | Oui | Non | Facultative (l'utilisateur peut choisir une ville). Finalité : *Fonctionnalité de l'appli* (personnalisation locale). Traitement éphémère : non. |
-| Diagnostics / performances de l'appli | Oui | Non | Statistiques techniques envoyées par la bibliothèque Google ML Kit. Finalité : *Analyse* (fournie par Google pour son SDK). Facultative : non. |
 | Position précise, données personnelles, messages, photos, contacts, historique de navigation, identifiants | **Non** | **Non** | — |
 
 Notes :
@@ -127,16 +125,13 @@ Notes :
   « collectées ». La position est déclarée parce que le géocodeur Android envoie les
   coordonnées approximatives à Google pour obtenir le nom de la ville.
 - Les favoris, la ville et le cache restent sur l'appareil : rien à déclarer.
-- Le texte des articles traduits n'est pas envoyé (traduction ML Kit sur l'appareil).
 
 ## 6. Avant la publication
 
-- **Good News Network** : comme pour les autres sources, l'appli n'affiche qu'un extrait
-  (aucune source n'a `requiresPartnerAuthorization = true`), mais cet extrait est **traduit** :
-  une traduction est une œuvre dérivée, qui demande en principe l'accord de l'éditeur.
-  Écrivez à GNN depuis positiveactu.contact@proton.me avant la mise en production ; sans
-  accord, passez `isEnabled = false` sur la source dans `NewsDataSource.kt`.
+- La source anglophone et la traduction ML Kit ont été retirées (tag git `archive/traduction-gnn`).
+  Avant de les réintégrer : accord écrit de l'éditeur (une traduction est une œuvre dérivée),
+  et remettre la ligne « Diagnostics » (ML Kit) dans la Sécurité des données.
 - Faites d'abord un **test interne**, puis un test fermé si la Console l'exige : les
   comptes développeur personnels créés récemment doivent faire tester l'appli par
   12 testeurs pendant 14 jours avant la production.
-- Testez le paquet signé sur un vrai téléphone (fil, article traduit, Flash 5, ville).
+- Testez le paquet signé sur un vrai téléphone (fil, détail d'un article, Flash 5, ville).

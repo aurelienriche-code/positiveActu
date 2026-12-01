@@ -7,7 +7,6 @@ import fr.positiveactu.app.domain.ContentPolicy
 import fr.positiveactu.app.domain.LocationDetector
 import fr.positiveactu.app.domain.ReadingTime
 import fr.positiveactu.app.domain.Topic
-import fr.positiveactu.app.domain.TranslationGlossary
 import fr.positiveactu.app.domain.TopicClassifier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -138,7 +137,7 @@ class RssFetcher(private val client: OkHttpClient) {
         }
     }
 
-    private suspend fun parseRss(xml: String, source: NewsSource): ParsedFeed {
+    private fun parseRss(xml: String, source: NewsSource): ParsedFeed {
         val articles = mutableListOf<NewsArticle>()
         val missingImageIds = mutableSetOf<String>()
         try {
@@ -210,7 +209,7 @@ class RssFetcher(private val client: OkHttpClient) {
                                     imageUrl = extractImageFromHtml(description ?: "") ?: extractImageFromHtml(contentEncoded ?: "")
                                 }
 
-                                var cleanTitle = cleanHtml(title)
+                                val cleanTitle = cleanHtml(title)
                                 val feedSummary = description?.takeIf { it.isNotBlank() }
                                 val feedContent = contentEncoded?.takeIf { it.isNotBlank() }
                                 var cleanDesc = cleanHtml(feedSummary ?: feedContent ?: cleanTitle)
@@ -221,28 +220,9 @@ class RssFetcher(private val client: OkHttpClient) {
                                 // Le texte intégral reste stocké ; la limitation au droit de citation
                                 // est appliquée à l'affichage (ContentPolicy).
                                 cleanDesc = ContentPolicy.limitToExcerpt(cleanDesc, ContentPolicy.MAX_SUMMARY_CHARS)
-                                // Calculé sur le texte d'origine, avant traduction et avant la
-                                // troncature du cache, pour rester stable d'un lancement à l'autre.
+                                // Calculé avant la troncature du cache, pour rester stable
+                                // d'un lancement à l'autre.
                                 val readingTimeMinutes = ReadingTime.estimateMinutes(cleanFullContent)
-                                val needsTranslation = source.needsTranslation
-
-                                var originalTitle: String? = null
-                                var originalContent: String? = null
-                                if (needsTranslation) {
-                                    originalTitle = TranslationGlossary.prepareEnglish(cleanTitle)
-                                    originalContent = cleanFullContent
-                                    // Le glossaire a besoin de l'article entier pour lever les ambiguïtés.
-                                    val englishContext = "$originalTitle\n$cleanFullContent"
-                                    cleanTitle = TranslationGlossary.correct(
-                                        TranslationManager.translateText(originalTitle), englishContext
-                                    )
-                                    cleanDesc = TranslationGlossary.correct(
-                                        TranslationManager.translateParagraphs(cleanDesc), englishContext
-                                    )
-                                    cleanFullContent = TranslationGlossary.correct(
-                                        TranslationManager.translateParagraphs(cleanFullContent), englishContext
-                                    )
-                                }
 
                                 val realImage = imageUrl?.takeIf {
                                     it.isNotBlank() &&
@@ -274,11 +254,7 @@ class RssFetcher(private val client: OkHttpClient) {
                                         latitude = place?.latitude,
                                         longitude = place?.longitude,
                                         category = topic?.label ?: source.fallbackCategory,
-                                        readingTimeMinutes = readingTimeMinutes,
-                                        isTranslated = needsTranslation,
-                                        originalLanguage = source.defaultLanguage,
-                                        originalTitle = originalTitle,
-                                        originalContent = originalContent
+                                        readingTimeMinutes = readingTimeMinutes
                                     )
                                 )
                                 val maxArticles = source.maxArticlesPerFetch

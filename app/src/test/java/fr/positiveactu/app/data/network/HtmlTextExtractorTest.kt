@@ -55,21 +55,6 @@ class HtmlTextExtractorTest {
     }
 
     @Test
-    fun `goodnewsnetwork conserve le corps et retire le pied de flux`() {
-        val text = HtmlTextExtractor.extractArticleText(
-            fixture("gnn_article.html"),
-            selectors("goodnewsnetwork")
-        )
-
-        assertNotNull(text)
-        text!!
-        assertTrue(text.contains("Imani"))
-        assertTrue(text.contains("St. Jude"))
-        assertFalse(text.contains("appeared first on"))
-        assertFalse(text.contains("The post"))
-    }
-
-    @Test
     fun `lemediapositif utilise son conteneur dedie`() {
         val text = HtmlTextExtractor.extractArticleText(
             fixture("lemediapositif_article.html"),
@@ -137,7 +122,7 @@ class HtmlTextExtractorTest {
 
     @Test
     fun `cleanHtml retire le pied de flux et le marqueur de troncature`() {
-        val text = HtmlTextExtractor.cleanHtml(fixture("feed_gnn_description.html"))
+        val text = HtmlTextExtractor.cleanHtml(fixture("feed_english_footer_description.html"))
 
         assertTrue(text.contains("St. Jude"))
         assertFalse(text.contains("appeared first on"))

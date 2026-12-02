@@ -16,6 +16,11 @@ Application Android qui présente un fil d'actualités exclusivement positives, 
 POSITIVR, L'Optimisme, Le Média Positif, Actualité Positive.
 Les articles restent la propriété de leurs éditeurs : l'application en affiche le titre, un extrait et un lien vers l'article original (droit de courte citation). PositiveActu est indépendante de ces médias.
 
+## Télécharger
+
+L'APK signé de chaque version est disponible dans les [releases GitHub](https://github.com/aurelienriche-code/positiveActu/releases) (Android 7.0 ou plus récent).
+La version GitHub et celle du Play Store ne sont pas signées avec la même clé : pour passer de l'une à l'autre, désinstallez d'abord l'application (les favoris seront perdus).
+
 ## Compiler
 
 Prérequis : Android Studio (ou le SDK Android) et un JDK récent.

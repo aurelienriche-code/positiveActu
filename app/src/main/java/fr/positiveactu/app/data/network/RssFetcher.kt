@@ -52,6 +52,7 @@ class RssFetcher(private val client: OkHttpClient) {
 
         private val IMG_ATTRIBUTES_PATTERN = Pattern.compile("(?:src|data-src|data-orig-file|data-lazy-src)=[\"']([^\"']+\\.(?:jpg|jpeg|png|webp)(?:\\?[^\t\r\n\"']*)?)[\"']", Pattern.CASE_INSENSITIVE)
         private val SRCSET_PATTERN = Pattern.compile("srcset=[\"']([^\"']+)[\"']", Pattern.CASE_INSENSITIVE)
+        private val HREF_ATTRIBUTE_PATTERN = Pattern.compile("\\shref\\s*=\\s*(?:\"[^\"]*\"|'[^']*')", Pattern.CASE_INSENSITIVE)
         private val DIRECT_IMG_URL_PATTERN = Pattern.compile("https?://[^\n\"'<>\\s]+\\.(?:jpg|jpeg|png|webp)(?:\\?[^\n\"'<>\\s]*)?", Pattern.CASE_INSENSITIVE)
 
         /** Nombre maximum de pages interrogées pour trouver une image, par flux. */
@@ -273,8 +274,11 @@ class RssFetcher(private val client: OkHttpClient) {
         return ParsedFeed(articles, missingImageIds)
     }
 
-    private fun extractImageFromHtml(html: String): String? {
-        if (html.isBlank()) return null
+    internal fun extractImageFromHtml(rawHtml: String): String? {
+        if (rawHtml.isBlank()) return null
+        // Les liens (<a href>) pointent vers des pages, pas des images : un crédit photo
+        // « https://commons.wikimedia.org/wiki/File:Tigre.jpg » finit par .jpg mais c'est du HTML.
+        val html = HREF_ATTRIBUTE_PATTERN.matcher(rawHtml).replaceAll("")
 
         // 1. Look for wp-content/uploads or wp.com URL directly in HTML
         val wpUploadMatch = Regex("""(https?://[^\s"'<>]*(?:/wp-content/uploads/|wp\.com/)[^\s"'<>]+\.(?:jpg|jpeg|png|webp)(?:\?[^\s"'<>]*)?)""", RegexOption.IGNORE_CASE).find(html)

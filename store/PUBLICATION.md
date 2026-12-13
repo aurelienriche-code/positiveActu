@@ -85,9 +85,17 @@ Après toute modification de `app/src/main/res/values/legal.xml` :
 
 **Éléments graphiques** :
 - Icône 512 × 512 : `store/play_store_icon_512.png` (déjà prête).
-- Image de présentation 1024 × 500 : à créer.
+- Image de présentation 1024 × 500 : `store/feature_graphic_1024x500.png`
+  (régénérer avec `python tools/generate_feature_graphic.py`).
 - Captures d'écran téléphone (2 minimum, 8 au plus) : fil, détail d'un article,
-  Flash 5, choix de la ville, favoris.
+  Flash 5, choix de la ville. Elles sont faites en 1080 × 2160 et gardées hors du dépôt
+  (`store/screenshots/` en local) : elles montrent des articles des éditeurs.
+  Play refuse un grand côté plus de 2 fois plus long que le petit : sur un écran
+  1080 × 2400, faire `adb shell wm size 1080x2160` avant les captures, puis
+  `adb shell wm size reset`.
+  Les captures du fil et du détail montrent un article d'Actualité Positive : ne les
+  envoyer qu'avec l'accord écrit de l'éditeur. Celle de Flash 5 montre aussi des
+  titres d'autres médias.
 
 ## 5. Contenu de l'application (questionnaires de la Play Console)
 

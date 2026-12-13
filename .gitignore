@@ -22,3 +22,6 @@ hs_err_pid*.log
 keystore.properties
 *.jks
 *.keystore
+
+# Captures pour le Play Store : elles montrent des articles des éditeurs
+/store/screenshots/

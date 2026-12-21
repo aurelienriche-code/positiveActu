@@ -67,6 +67,7 @@ fun AppNavigation(
     }
 
     val isFlashNotificationEnabled by viewModel.isFlashNotificationEnabled.collectAsState()
+    val flashMinuteOfDay by viewModel.flashMinuteOfDay.collectAsState()
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -129,6 +130,8 @@ fun AppNavigation(
                 onLocationClick = { showCityPicker = true },
                 isFlashNotificationEnabled = isFlashNotificationEnabled,
                 onFlashNotificationToggle = onFlashNotificationToggle,
+                flashMinuteOfDay = flashMinuteOfDay,
+                onFlashTimeSelected = viewModel::setFlashMinuteOfDay,
                 onRefresh = {
                     viewModel.refresh()
                 },

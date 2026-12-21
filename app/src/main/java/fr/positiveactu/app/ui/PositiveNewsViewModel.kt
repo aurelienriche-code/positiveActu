@@ -194,6 +194,16 @@ class PositiveNewsViewModel(
         if (enabled) showMessage(R.string.flash_enabled_confirmation)
     }
 
+    private val _flashMinuteOfDay = MutableStateFlow(flashNotifications.minuteOfDay())
+
+    /** Heure d'envoi du Flash 5, en minutes depuis minuit. */
+    val flashMinuteOfDay: StateFlow<Int> = _flashMinuteOfDay.asStateFlow()
+
+    fun setFlashMinuteOfDay(minuteOfDay: Int) {
+        flashNotifications.setMinuteOfDay(minuteOfDay)
+        _flashMinuteOfDay.value = minuteOfDay
+    }
+
     fun onNotificationPermissionDenied() {
         showMessage(R.string.flash_permission_denied)
     }

@@ -4,12 +4,14 @@
     <!-- Commun -->
     <string name="action_retry">Réessayer</string>
     <string name="action_close">Fermer</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Annuler</string>
     <string name="favorite_add">Ajouter aux favoris</string>
     <string name="favorite_remove">Retirer des favoris</string>
 
     <!-- Messages ponctuels (snackbar) -->
     <string name="refresh_failed_showing_cache">Connexion impossible : affichage du dernier fil enregistré.</string>
-    <string name="flash_enabled_confirmation">C\'est noté : votre Flash 5 arrivera chaque matin vers 8 h.</string>
+    <string name="flash_enabled_confirmation">C\'est noté : votre Flash 5 arrivera chaque jour vers l\'heure choisie.</string>
     <string name="flash_permission_denied">Sans autorisation, l\'appli ne peut pas vous envoyer le Flash 5.</string>
     <string name="location_not_found">Position introuvable. Vérifiez que la localisation est activée, ou choisissez une ville.</string>
     <string name="location_permission_denied">Sans autorisation de localisation, choisissez votre ville dans la liste.</string>
@@ -34,6 +36,7 @@
     <string name="card_read_more">Lire la suite</string>
     <string name="card_next">Suivante</string>
     <string name="card_next_description">Actualité suivante</string>
+    <string name="card_first_description">Revenir à la première actualité</string>
 
     <!-- Fil : états vides -->
     <string name="feed_error_title">Impossible de charger les actualités</string>
@@ -48,7 +51,10 @@
 
     <!-- Fenêtre Flash 5 -->
     <string name="flash_dialog_title">Flash 5 : Les Nouvelles du Jour</string>
-    <string name="flash_dialog_daily_switch">Recevoir le Flash 5 chaque matin vers 8 h</string>
+    <string name="flash_dialog_daily_switch">Recevoir le Flash 5 chaque jour</string>
+    <string name="flash_time_current">Vers %1$s</string>
+    <string name="flash_time_change">Changer l\'heure</string>
+    <string name="flash_time_title">Heure du Flash 5</string>
     <string name="flash_dialog_intro">Les 5 actualités en tête du fil en ce moment :</string>
     <string name="flash_item">%1$d. %2$s</string>
 
@@ -76,6 +82,6 @@
 
     <!-- Notification Flash 5 -->
     <string name="flash_notification_title">Flash 5 : vos bonnes nouvelles du jour</string>
-    <string name="flash_channel_name">Flash 5 du matin</string>
-    <string name="flash_channel_description">Les 5 actualités positives du jour, chaque matin.</string>
+    <string name="flash_channel_name">Flash 5 quotidien</string>
+    <string name="flash_channel_description">Les 5 actualités positives du jour, à l\'heure choisie.</string>
 </resources>

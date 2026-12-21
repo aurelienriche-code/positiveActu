@@ -7,7 +7,7 @@ Application Android qui présente un fil d'actualités exclusivement positives, 
 - Un fil vertical, une actualité par écran.
 - Filtres par catégorie, par source et favoris.
 - Actualités proches de vous : choix d'une ville ou position approximative (facultative).
-- Flash 5 : les cinq actualités du moment, avec une notification facultative le matin.
+- Flash 5 : les cinq actualités du moment, avec une notification facultative à l'heure de votre choix.
 - Lecture hors connexion des derniers articles chargés.
 - Pas de compte, pas de publicité, pas de mesure d'audience : les données restent sur le téléphone.
 

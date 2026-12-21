@@ -40,7 +40,7 @@
     <string name="privacy_third_parties_body">• Les sites des médias sources (POSITIVR, L\'Optimisme, Le Média Positif, Actualité Positive), pour télécharger les actualités, les pages d\'articles et les images ; et Unsplash pour certaines illustrations. Comme pour toute visite d\'un site web, ils reçoivent votre adresse IP et des informations techniques sur la connexion.\n• Google : localisation et géocodage (voir ci-dessus). Politique de Google : policies.google.com/privacy\n\nAucune donnée n\'est vendue ni utilisée à des fins publicitaires.</string>
 
     <string name="privacy_notifications_title">Notifications</string>
-    <string name="privacy_notifications_body">Le Flash 5 du matin est facultatif. Il est préparé et affiché par le téléphone lui-même, à partir des flux des sources.</string>
+    <string name="privacy_notifications_body">Le Flash 5 quotidien est facultatif. Il est préparé et affiché par le téléphone lui-même, à partir des flux des sources.</string>
 
     <string name="privacy_rights_title">Vos droits</string>
     <string name="privacy_rights_body">L\'éditeur ne détient aucune donnée personnelle vous concernant : vous gardez la maîtrise de vos données depuis le téléphone (effacement des données de l\'application, retrait de la permission de localisation, désactivation des notifications). Pour toute question : positiveactu.contact@proton.me. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).\n\nCette politique peut évoluer avec l\'application ; la version à jour est toujours disponible dans l\'application.</string>

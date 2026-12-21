@@ -24,7 +24,7 @@ def load_strings() -> dict[str, str]:
 
 
 def linkify(escaped: str) -> str:
-    escaped = re.sub(r"([\w.+-]+@[\w-]+\.[\w.]+)", r'<a href="mailto:\1">\1</a>', escaped)
+    escaped = re.sub(r"([\w.+-]+@[\w-]+(?:\.[\w-]+)+)", r'<a href="mailto:\1">\1</a>', escaped)
     return re.sub(r"\b((?:policies\.google\.com/privacy|cnil\.fr))", r'<a href="https://\1">\1</a>', escaped)
 
 

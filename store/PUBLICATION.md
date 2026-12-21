@@ -66,7 +66,7 @@ Après toute modification de `app/src/main/res/values/legal.xml` :
 > ◆ Un fil vertical, une actualité par écran : faites défiler, lisez, partagez.
 > ◆ Des catégories pour aller à l'essentiel : Initiatives, Écologie & Société, Sciences, Inspiration…
 > ◆ Près de chez vous : choisissez votre ville et les nouvelles qui en parlent remontent en tête.
-> ◆ Flash 5 : les cinq actualités du moment, et si vous le souhaitez une notification chaque matin vers 8 h.
+> ◆ Flash 5 : les cinq actualités du moment, et si vous le souhaitez une notification chaque jour à l'heure de votre choix.
 > ◆ Favoris : gardez les articles qui vous ont plu.
 > ◆ Lecture hors connexion des derniers articles chargés.
 >

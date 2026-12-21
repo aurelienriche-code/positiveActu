@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.VerticalAlignTop
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.MoreVert
@@ -73,10 +74,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -106,6 +109,7 @@ import fr.positiveactu.app.data.model.NewsArticle
 import fr.positiveactu.app.data.repository.UserLocation
 import fr.positiveactu.app.domain.FeedFilter
 import fr.positiveactu.app.domain.FilterOptions
+import fr.positiveactu.app.domain.FlashSchedule
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
@@ -129,11 +133,14 @@ fun FeedScreen(
     onLocationClick: () -> Unit,
     isFlashNotificationEnabled: Boolean,
     onFlashNotificationToggle: (Boolean) -> Unit,
+    flashMinuteOfDay: Int,
+    onFlashTimeSelected: (Int) -> Unit,
     onRefresh: () -> Unit,
     onAboutClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var showFlashDialog by remember { mutableStateOf(false) }
+    var showFlashTimePicker by remember { mutableStateOf(false) }
     // Le pager lit le nombre de pages et les clés depuis le même état : sinon, pendant le
     // chargement progressif, il peut demander la clé de la page 10 à l'ancienne liste de
     // 10 articles (IndexOutOfBoundsException).
@@ -369,6 +376,9 @@ fun FeedScreen(
                             onToggleFavorite = { onToggleFavorite(article) },
                             onClick = { onArticleClick(article) },
                             onRefreshAtTop = { onRefresh() },
+                            onFirstClick = {
+                                coroutineScope.launch { pagerState.animateScrollToPage(0) }
+                            },
                             onNextClick = {
                                 if (page < articles.size - 1) {
                                     userHasScrolled = true
@@ -441,6 +451,33 @@ fun FeedScreen(
                             Switch(checked = isFlashNotificationEnabled, onCheckedChange = null)
                         }
                     }
+                    if (isFlashNotificationEnabled) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(role = Role.Button) { showFlashTimePicker = true }
+                                .padding(horizontal = 12.dp, vertical = 12.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Schedule,
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(10.dp))
+                            Text(
+                                text = stringResource(R.string.flash_time_current, FlashSchedule.format(flashMinuteOfDay)),
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                text = stringResource(R.string.flash_time_change),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
                     Text(
                         text = stringResource(R.string.flash_dialog_intro),
                         style = MaterialTheme.typography.bodyMedium
@@ -481,6 +518,54 @@ fun FeedScreen(
             }
         )
     }
+
+    if (showFlashTimePicker) {
+        FlashTimePickerDialog(
+            minuteOfDay = flashMinuteOfDay,
+            onConfirm = { minuteOfDay ->
+                showFlashTimePicker = false
+                onFlashTimeSelected(minuteOfDay)
+            },
+            onDismiss = { showFlashTimePicker = false }
+        )
+    }
+}
+
+/** Choix de l'heure d'envoi du Flash 5, en minutes depuis minuit. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun FlashTimePickerDialog(
+    minuteOfDay: Int,
+    onConfirm: (Int) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val state = rememberTimePickerState(
+        initialHour = minuteOfDay / 60,
+        initialMinute = minuteOfDay % 60,
+        is24Hour = true
+    )
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.flash_time_title)) },
+        text = {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+            ) {
+                TimePicker(state = state)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(state.hour * 60 + state.minute) }) {
+                Text(stringResource(R.string.action_ok))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        }
+    )
 }
 
 @Composable
@@ -493,6 +578,7 @@ fun NewsCardItem(
     onToggleFavorite: () -> Unit,
     onClick: () -> Unit,
     onRefreshAtTop: () -> Unit,
+    onFirstClick: () -> Unit,
     onNextClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -741,6 +827,20 @@ fun NewsCardItem(
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    // Retour direct à la première carte, depuis n'importe quelle autre.
+                    if (pageIndex > 0) {
+                        IconButton(onClick = onFirstClick) {
+                            Icon(
+                                imageVector = Icons.Default.VerticalAlignTop,
+                                contentDescription = stringResource(R.string.card_first_description),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.size(22.dp)
                             )
                         }
                     }

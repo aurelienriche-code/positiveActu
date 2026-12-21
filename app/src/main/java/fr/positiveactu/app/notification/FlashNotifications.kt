@@ -27,8 +27,8 @@ import fr.positiveactu.app.domain.usecase.GetPrioritizedNewsUseCase
 import java.util.concurrent.TimeUnit
 
 /**
- * Notification « Flash 5 » quotidienne : les 5 actualités en tête du fil, chaque matin
- * vers 8 h. Désactivée par défaut, activée depuis la fenêtre Flash 5.
+ * Notification « Flash 5 » quotidienne : les 5 actualités en tête du fil, chaque jour
+ * vers l'heure choisie (8 h par défaut). Désactivée par défaut, réglée depuis la fenêtre Flash 5.
  */
 class FlashNotifications(context: Context) {
 
@@ -38,12 +38,21 @@ class FlashNotifications(context: Context) {
     private companion object {
         const val PREFERENCES_NAME = "positiveactu_notifications"
         const val KEY_ENABLED = "flashEnabled"
+        const val KEY_MINUTE_OF_DAY = "flashMinuteOfDay"
         const val WORK_NAME = "flash5-daily"
         const val CHANNEL_ID = "flash5"
         const val NOTIFICATION_ID = 5
     }
 
     fun isEnabled(): Boolean = prefs.getBoolean(KEY_ENABLED, false)
+
+    /** Heure d'envoi, en minutes depuis minuit. */
+    fun minuteOfDay(): Int = prefs.getInt(KEY_MINUTE_OF_DAY, FlashSchedule.DEFAULT_MINUTE_OF_DAY)
+
+    fun setMinuteOfDay(minuteOfDay: Int) {
+        prefs.edit().putInt(KEY_MINUTE_OF_DAY, minuteOfDay).apply()
+        if (isEnabled()) scheduleNext()
+    }
 
     /** Vrai si l'appli peut afficher des notifications (permission Android 13+ incluse). */
     fun canPostNotifications(): Boolean {
@@ -55,11 +64,19 @@ class FlashNotifications(context: Context) {
 
     fun enable() {
         prefs.edit().putBoolean(KEY_ENABLED, true).apply()
+        scheduleNext()
+    }
+
+    /**
+     * Fixe la date exacte du prochain envoi. Rappelée après chaque envoi : une simple période
+     * de 24 h se décalerait au changement d'heure ou après un envoi retardé faute de réseau.
+     */
+    internal fun scheduleNext() {
         val request = PeriodicWorkRequestBuilder<FlashWorker>(24, TimeUnit.HOURS)
-            .setInitialDelay(FlashSchedule.delayUntilNext(System.currentTimeMillis()), TimeUnit.MILLISECONDS)
+            .setNextScheduleTimeOverride(FlashSchedule.nextTriggerAt(System.currentTimeMillis(), minuteOfDay()))
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
             .build()
-        // UPDATE : réactiver ne décale pas un envoi déjà planifié pour demain matin.
+        // UPDATE : remplace la date prévue sans interrompre un envoi en cours.
         WorkManager.getInstance(context)
             .enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
     }
@@ -130,6 +147,8 @@ class FlashWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         val location = container.locationRepository.userLocation.value
         val top5 = GetPrioritizedNewsUseCase()(articles, location).take(5)
         notifications.show(top5)
+        // Relu ici : le Flash a pu être désactivé pendant le téléchargement.
+        if (notifications.isEnabled()) notifications.scheduleNext()
         return Result.success()
     }
 }
